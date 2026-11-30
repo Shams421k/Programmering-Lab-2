@@ -9,6 +9,9 @@ public class GameResult {
     private final List<AnswerResult> answers = new ArrayList<>();
 
     public GameResult(Player player, Category category) {
+        if (player == null) {
+            throw new IllegalArgumentException("Player cannot be null");
+        }
         this.player = player;
         this.category = category;
     }

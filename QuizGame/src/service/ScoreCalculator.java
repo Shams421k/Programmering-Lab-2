@@ -1,6 +1,6 @@
 package service;
 
-public interface ScoreCalulator {
+public interface ScoreCalculator {
     
     int calculate(boolean correct, long timeMs);
 }
