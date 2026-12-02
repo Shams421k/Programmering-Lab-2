@@ -1,0 +1,50 @@
+1;1;Geografi;Vilken är Sveriges huvudstad?;Göteborg;Malmö;Stockholm;Uppsala;2
+2;1;Geografi;Vilken flod rinner genom London?;Rhen;Themsen;Donau;Seine;1
+3;1;Geografi;Vilket är världens största hav?;Atlanten;Indiska oceanen;Stilla havet;Medelhavet;2
+4;1;Geografi;I vilket land ligger Kairo?;Marocko;Tunisien;Algeriet;Egypten;3
+5;1;Geografi;Vilket berg är högst i världen?;K2;Kebnekaise;Mont Blanc;Mount Everest;3
+6;1;Geografi;Vilken är världens största ö?;Gotland;Grönland;Island;Madagaskar;1
+7;1;Geografi;Vilken är Norges huvudstad?;Bergen;Stavanger;Oslo;Trondheim;2
+8;1;Geografi;Genom vilken stad rinner Göta älv?;Malmö;Uppsala;Umeå;Göteborg;3
+9;1;Geografi;Vilket land har flest invånare?;Kina;USA;Indien;Indonesien;2
+10;1;Geografi;Vilken kontinent ligger Egypten i?;Asien;Europa;Afrika;Sydamerika;2
+11;2;Historia;Vilket år föll Berlinmuren?;1961;1989;1991;1945;1
+12;2;Historia;Vem var Sveriges kung år 1940?;Karl XII;Gustav II Adolf;Gustav V;Oscar II;2
+13;2;Historia;I vilket land föddes Napoleon?;Spanien;Italien;Frankrike;Österrike;2
+14;2;Historia;Vilket år började andra världskriget?;1914;1939;1945;1918;1
+15;2;Historia;Vem målade taket i Sixtinska kapellet?;Leonardo da Vinci;Michelangelo;Rafael;Donatello;1
+16;2;Historia;Vilken stad var aztekernas huvudstad?;Cusco;Tenochtitlan;Lima;Chichen Itza;1
+17;2;Historia;Vilket år blev Sverige medlem i EU?;1989;1995;2000;1991;1
+18;2;Historia;Vem var den första människan i rymden?;Neil Armstrong;Buzz Aldrin;Yuri Gagarin;Valentina Teresjkova;2
+19;2;Historia;Vilket land styrde Indien som koloni under lång tid?;Frankrike;Spanien;Storbritannien;Portugal;2
+20;2;Historia;Vad hette skeppet som Columbus seglade med 1492?;Mayflower;Santa Maria;Victoria;Beagle;1
+21;3;Sport;Hur många spelare har ett fotbollslag på planen?;9;10;11;12;2
+22;3;Sport;I vilken sport används en puck?;Fotboll;Ishockey;Handboll;Basket;1
+23;3;Sport;Hur många set kan en herrmatch i grand slam som mest bli?;3;4;5;6;2
+24;3;Sport;Vilket land vann fotbolls-VM 2022?;Frankrike;Argentina;Brasilien;Tyskland;1
+25;3;Sport;I vilken sport kan man göra en hole-in-one?;Tennis;Golf;Cricket;Bowling;1
+26;3;Sport;Hur långt är ett maraton ungefär?;10 km;21 km;42 km;100 km;2
+27;3;Sport;Vilken färg har ledartröjan i Tour de France?;Grön;Gul;Röd;Vit;1
+28;3;Sport;Hur många spelare har ett basketlag på planen?;4;5;6;7;1
+29;3;Sport;Vilken sport spelas på Wimbledon?;Golf;Tennis;Cricket;Rugby;1
+30;3;Sport;I vilken sport används begreppet offside?;Simning;Friidrott;Fotboll;Boxning;2
+31;4;Vetenskap;Vad kallas den positivt laddade delen i en atomkärna?;Elektron;Proton;Neutron;Foton;1
+32;4;Vetenskap;Vilken planet är närmast solen?;Venus;Merkurius;Mars;Jorden;1
+33;4;Vetenskap;Vad mäter en termometer?;Vikt;Längd;Temperatur;Tryck;2
+34;4;Vetenskap;Vilken gas tar kroppen upp från luften när vi andas?;Kväve;Syre;Koldioxid;Väte;1
+35;4;Vetenskap;Hur många ben har en vuxen människa ungefär?;106;206;306;406;1
+36;4;Vetenskap;Vad kallas det när växter gör socker av ljus?;Förbränning;Fotosyntes;Avdunstning;Jäsning;1
+37;4;Vetenskap;Vilket grundämne har den kemiska beteckningen O?;Guld;Syre;Järn;Kol;1
+38;4;Vetenskap;Vilken kraft håller oss kvar på jorden?;Magnetism;Friktion;Gravitation;Elektricitet;2
+39;4;Vetenskap;I vilken enhet mäts elektrisk ström?;Volt;Ampere;Ohm;Watt;1
+40;4;Vetenskap;Vilken planet kallas den röda planeten?;Venus;Jupiter;Mars;Saturnus;2
+41;5;Allmänbildning;Hur många dagar har en vecka?;5;6;7;8;2
+42;5;Allmänbildning;Vilken färg får man om man blandar blått och gult?;Röd;Grön;Lila;Orange;1
+43;5;Allmänbildning;Hur många månader har ett år?;10;11;12;13;2
+44;5;Allmänbildning;Vilket djur säger mu?;Häst;Ko;Får;Gris;1
+45;5;Allmänbildning;Vilken är den första bokstaven i alfabetet?;B;C;A;D;2
+46;5;Allmänbildning;Hur många hjul har en vanlig personbil?;2;3;4;6;2
+47;5;Allmänbildning;Vad heter Sveriges största ö?;Öland;Gotland;Åland;Ven;1
+48;5;Allmänbildning;Vilken dryck görs av pressade apelsiner?;Mjölk;Apelsinjuice;Te;Kaffe;1
+49;5;Allmänbildning;Hur många sekunder är en minut?;30;60;90;100;1
+50;5;Allmänbildning;Vilket språk talas i Sverige?;Norska;Danska;Svenska;Finska;2

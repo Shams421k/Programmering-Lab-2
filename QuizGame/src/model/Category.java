@@ -1,8 +1,12 @@
 package model;
 
+// Quizets fem kategorier. Visningsnamnet ska matcha CSV-filen.
 public enum Category {
-    HISTORY("History"),
-    SPORT("Sports");
+    GEOGRAFI("Geografi"),
+    HISTORIA("Historia"),
+    SPORT("Sport"),
+    VETENSKAP("Vetenskap"),
+    ALLMANBILDNING("Allmänbildning");
 
     private final String displayName;
 
