@@ -11,6 +11,7 @@ import repository.QuestionRepository;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+// import java.util.Random;
 
 public class GameService {
 
@@ -18,11 +19,13 @@ public class GameService {
 
     private final QuestionRepository questionRepository;
     private final ScoreCalculator scoreCalculator;
+    // private final Random random;
 
     public GameService(QuestionRepository questionRepository,
-        ScoreCalculator scoreCalculator) {
+        ScoreCalculator scoreCalculator /*, Random random */) {
         this.questionRepository = questionRepository;
         this.scoreCalculator = scoreCalculator;
+        // this.random = random;
     }
 
     public List<Question> getRandomQuestions(Category category) {
@@ -43,17 +46,19 @@ public class GameService {
 
         List<Question> shuffledQuestions = new ArrayList<>(questions);
 
-        Collections.shuffle(shuffledQuestions);
+        Collections.shuffle(shuffledQuestions /*, random */);
 
         return List.copyOf(
-                shuffledQuestions.subList(0, QUESTIONS_PER_ROUND)
-        );
+                shuffledQuestions.subList(0, QUESTIONS_PER_ROUND));
+        // return shuffledQuestions.subList(0, QUESTIONS_PER_ROUND).stream()
+        //         .map(question -> question.withShuffledOptions(random))
+        //         .toList();
     }
 
     public GameResult createGameResult(Player player, Category category) {
         return new GameResult(player, category);
     }
-
+// void till AnswerResult
     public void submitAnswer(GameResult gameResult,
                              Question question,
                              int chosenIndex,
@@ -72,5 +77,6 @@ public class GameService {
         );
 
         gameResult.addAnswer(answerResult);
+        // return answerResult;
     }
 }
