@@ -17,22 +17,35 @@ public class ConsoleUI {
 
      
     
-    public ConsoleUI() {
-        inputHandler = new InputHandler();
+    public ConsoleUI(InputHandler inputHandler) {
+        this.inputHandler = inputHandler;
+    } 
+
+    private boolean isValidTextInput(String input) {
+        return input.matches("[a-zA-ZåäöÅÄÖ0-9]+");
     }
 
     public String getPlayerName() {
-        askForInput("Ange ditt namn: ");
-        return inputHandler.getTextInput();
+        System.out.print("Ange ditt namn: ");
+        String name = inputHandler.getTextInput();       
+        while (true) {
+            if (isValidTextInput(name)) {
+                break;
+            } else {
+                System.out.print("Ogiltigt namn. Vänligen ange ett giltigt namn: ");
+                name = inputHandler.getTextInput();
+            }
+        }
+        return name;
     }
 
       public int categoriesToPlay() {
-        askForInput("Vill du spela en kategori eller alla? Skriv 1 (en) eller 5 (alla): ");
+        System.out.print("Vill du spela en kategori eller alla? Skriv 1 (en) eller 5 (alla): ");
         return inputHandler.getIntInput();
     }
 
     public int selectCategory() {
-        askForInput("Välj en kategori: 1. Historia, 2. Geografi, 3. Sport, 4. Vetenskap 5. Allmänbildning: ");
+        System.out.print("Välj en kategori: 1. Historia, 2. Geografi, 3. Sport, 4. Vetenskap 5. Allmänbildning: ");
         return inputHandler.getIntInput();
     }
 
@@ -44,7 +57,4 @@ public class ConsoleUI {
         System.out.println(ANSI_RED + message + ANSI_RESET);
     }
 
-    public void askForInput(String message) {
-        System.out.print(message);
-    }
 }   

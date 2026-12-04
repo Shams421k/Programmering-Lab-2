@@ -1,11 +1,13 @@
+import java.util.Scanner;
 import model.Player;
 import ui.ConsoleUI;
+import ui.InputHandler;   
 
 public class Main {
 
     public static void main(String[] args) {
-        
-        ConsoleUI ui = new ConsoleUI();
+        InputHandler inputHandler = new InputHandler(new Scanner(System.in));
+        ConsoleUI ui = new ConsoleUI(inputHandler);
         
         String playerName = ui.getPlayerName();
 
