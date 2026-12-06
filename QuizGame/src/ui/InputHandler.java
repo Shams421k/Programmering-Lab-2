@@ -1,34 +1,42 @@
+
 package ui;
 
-import java.util.Scanner; 
+import java.util.Scanner;
 
 public class InputHandler {
-   
+
     private final Scanner scanner;
 
     public InputHandler(Scanner scanner) {
-        this.scanner = scanner; 
+        this.scanner = scanner;
     }
 
-    public String getTextInput() {  
-        while (true) {
-            String input = scanner.nextLine().trim();
-            if (!input.isEmpty()) {
-                return input;
-            }
-            System.out.print("Tom inmatning. Ange ett giltigt värde: ");
-        }
+    // Reads text input
+    public String getTextInput() {
+        return scanner.nextLine().trim();
     }
 
-    public int getIntInput() {
+    // Reads and validates numeric input
+    public int getValidInt(String message, int min, int max) {
+
         while (true) {
+            System.out.print(message);
             String input = scanner.nextLine().trim();
+
             try {
-                return Integer.parseInt(input);
+                int number = Integer.parseInt(input);
+
+                if (number >= min && number <= max) {
+                    return number;
+                }
+
             } catch (NumberFormatException e) {
-                System.out.print("Ogiltig inmatning. Vänligen ange ett heltal: ");
+                // Invalid input
             }
+
+            System.out.println(
+                    "Ogiltig inmatning. Ange ett heltal mellan "
+                            + min + " och " + max + ".");
         }
     }
-
 }
