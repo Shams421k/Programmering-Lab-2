@@ -38,30 +38,7 @@ public class ConsoleUI {
         }
     }
 
-    public int categoriesToPlay() {
-        while (true) {
-            int choice = inputHandler.getValidInt(
-                    "Vill du spela en kategori eller alla? Skriv 1 (en) eller 5 (alla): ",
-                    1,
-                    5);
-
-            if (choice == 1 || choice == 5) {
-                return choice;
-            }
-
-            invalidInputMessage(
-                    "Ogiltigt val. Vänligen ange 1 (en kategori) eller 5 (alla kategorier).");
-        }
-    }
-
-    public int selectCategory() {
-        return inputHandler.getValidInt(
-                "Välj en kategori: 1. Historia, 2. Geografi, 3. Sport, 4. Vetenskap, 5. Allmänbildning: ",
-                1,
-                5);
-    }
-
-/*         public Category chooseCategory() {
+    public Category chooseCategory() {
         Category[] categories = Category.values();
         int allOption = categories.length + 1;
 
@@ -78,7 +55,7 @@ public class ConsoleUI {
             return null;
         }
         return categories[choice - 1];
-    } */
+    }
 
     public void informationMessage(String message) {
         System.out.println(ANSI_BLUE + message + ANSI_RESET);

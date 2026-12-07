@@ -1,6 +1,6 @@
 
 import java.util.Scanner;
-
+import model.Category;
 import model.Player;
 import ui.ConsoleUI;
 import ui.InputHandler;
@@ -20,10 +20,8 @@ public class Main {
         ui.informationMessage("Välkommen " + player.name() + "!");
         ui.informationMessage("Låt oss starta quizspelet.");
 
-        int amountOfCategories = ui.categoriesToPlay();
-
-        ui.informationMessage(
-                "Du har valt att spela: " + amountOfCategories + " kategorier.");
-
-    }
+        Category category = ui.chooseCategory();
+        
+    } 
 }
+
