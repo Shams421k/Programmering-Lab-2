@@ -1,5 +1,6 @@
 
 package ui;
+import model.Category;
 
 public class ConsoleUI {
 
@@ -59,6 +60,25 @@ public class ConsoleUI {
                 1,
                 5);
     }
+
+/*         public Category chooseCategory() {
+        Category[] categories = Category.values();
+        int allOption = categories.length + 1;
+
+        System.out.println();
+        System.out.println("Välj kategori:");
+        for (int i = 0; i < categories.length; i++) {
+            System.out.println("  " + (i + 1) + ". " + categories[i].getDisplayName());
+        }
+        System.out.println("  " + allOption + ". Alla kategorier");
+
+        int choice = inputHandler.getValidInt("Ditt val: ", 1, allOption);
+
+        if (choice == allOption) {
+            return null;
+        }
+        return categories[choice - 1];
+    } */
 
     public void informationMessage(String message) {
         System.out.println(ANSI_BLUE + message + ANSI_RESET);
