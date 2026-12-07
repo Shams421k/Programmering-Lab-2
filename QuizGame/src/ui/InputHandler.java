@@ -20,7 +20,7 @@ public class InputHandler {
     public int getValidInt(String message, int min, int max) {
 
         while (true) {
-            System.out.print(message);
+            System.out.print(ConsoleColors.prompt(message));
             String input = scanner.nextLine().trim();
 
             try {
@@ -34,9 +34,9 @@ public class InputHandler {
                 // Invalid input
             }
 
-            System.out.println(
+            System.out.println(ConsoleColors.error(
                     "Ogiltig inmatning. Ange ett heltal mellan "
-                            + min + " och " + max + ".");
+                            + min + " och " + max + "."));
         }
     }
 }
