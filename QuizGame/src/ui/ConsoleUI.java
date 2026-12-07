@@ -26,7 +26,7 @@ public class ConsoleUI {
 
     public String getPlayerName() {
         while (true) {
-            System.out.print(ConsoleColors.prompt("Ange ditt namn: "));
+            System.out.print(ConsoleColors.cyan("Ange ditt namn: "));
             String name = inputHandler.getTextInput();
 
             if (!name.isEmpty() && isValidTextInput(name)) {
@@ -43,16 +43,16 @@ public class ConsoleUI {
         int allOption = categories.length + 1;
 
         System.out.println();
-        System.out.println("Välj kategori:");
+        System.out.println(ConsoleColors.blue("Välj kategori:"));
 
         for (int i = 0; i < categories.length; i++) {
-            System.out.println(
+            System.out.println(ConsoleColors.yellow(
                     (i + 1) + ". "
-                    + categories[i].getDisplayName());
+                    + categories[i].getDisplayName()));
         }
 
-        System.out.println(
-                allOption + ". Alla kategorier");
+        System.out.println(ConsoleColors.yellow(
+                allOption + ". Alla kategorier"));
 
         int choice = inputHandler.getValidInt(
                 "Ditt val: ",
@@ -71,14 +71,12 @@ public class ConsoleUI {
      */
 
     public int askQuestion(Question question) {
-
-        System.out.println();
-        System.out.println(question.text());
+        System.out.println(ConsoleColors.blue(ConsoleColors.blue(question.text())));
 
         for (int i = 0; i < question.options().size(); i++) {
-            System.out.println(
+            System.out.println(ConsoleColors.cyan(
                     (i + 1) + ". "
-                            + question.options().get(i));
+                            + question.options().get(i)));
         }
 
         return inputHandler.getValidInt(
@@ -91,16 +89,16 @@ public class ConsoleUI {
 
         if (correct) {
             System.out.println(
-                    ConsoleColors.correct("Rätt svar!"));
+                    ConsoleColors.green("Rätt svar!"));
         } else {
             System.out.println(
-                    ConsoleColors.incorrect("Fel svar!"));
+                    ConsoleColors.red("Fel svar!"));
         }
     }
 
     public void showCorrectAnswer(Question question) {
         System.out.println(
-                ConsoleColors.incorrect(
+                ConsoleColors.yellow(
                         "Rätt svar var: "
                                 + question.getCorrectAnswer()));
     }
@@ -112,29 +110,31 @@ public class ConsoleUI {
     public void showFinalResult(GameResult result) {
 
         System.out.println();
-        System.out.println("===== RESULTAT =====");
+        System.out.println(ConsoleColors.cyan("===== RESULTAT ====="));
 
-        System.out.println(
+        System.out.println(ConsoleColors.orange(
                 "Spelare: "
-                        + result.getPlayer().name());
+                        + result.getPlayer().name()));
 
-        System.out.println(
+        System.out.println(ConsoleColors.orange(
                 "Poäng: "
-                        + result.getTotalPoints());
-        System.out.println(
+                        + result.getTotalPoints()));
+        System.out.println(ConsoleColors.orange(
         "Antal rätt: "
         + result.getCorrectCount()
-        + "/10");
+        + "/10"));
 
-        System.out.println(
+        System.out.println(ConsoleColors.orange(
         "Rätt svar: "
         + result.getCorrectCount()
-        + " av 10");
+        + " av 10"));
 
-        System.out.println(
-                "Tid: "
-                        + result.getTotalTimeMs()
-                        + " ms");
+        long totalSeconds = result.getTotalTimeMs() / 1000;
+        long minutes = totalSeconds / 60;
+        long seconds = totalSeconds % 60;
+
+        System.out.println(ConsoleColors.orange(
+                "Tid: " + minutes + " min " + seconds + " sek"));
     }
 
     /*
@@ -143,11 +143,11 @@ public class ConsoleUI {
 
     public void informationMessage(String message) {
         System.out.println(
-                ConsoleColors.info(message));
+                ConsoleColors.blue(message));
     }
 
     public void invalidInputMessage(String message) {
         System.out.println(
-                ConsoleColors.error(message));
+                ConsoleColors.red(message));
     }
 }
