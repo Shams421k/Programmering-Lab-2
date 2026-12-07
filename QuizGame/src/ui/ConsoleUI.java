@@ -1,8 +1,5 @@
-
 package ui;
-import java.util.List;
 
-import model.AnswerResult;
 import model.Category;
 import model.GameResult;
 import model.Question;
@@ -15,9 +12,17 @@ public class ConsoleUI {
         this.inputHandler = inputHandler;
     }
 
+    /*
+     * Hjälpmetoder
+     */
+
     private boolean isValidTextInput(String input) {
         return input.matches("[a-zA-ZåäöÅÄÖ0-9]+");
     }
+
+    /*
+     * Start av spel
+     */
 
     public String getPlayerName() {
         while (true) {
@@ -39,58 +44,110 @@ public class ConsoleUI {
 
         System.out.println();
         System.out.println("Välj kategori:");
-        for (int i = 0; i < categories.length; i++) {
-            System.out.println("  " + (i + 1) + ". " + categories[i].getDisplayName());
-        }
-        System.out.println("  " + allOption + ". Alla kategorier");
 
-        int choice = inputHandler.getValidInt("Ditt val: ", 1, allOption);
-        // null betyder att spelaren valt alla frågor.
+        for (int i = 0; i < categories.length; i++) {
+            System.out.println(
+                    (i + 1) + ". "
+                    + categories[i].getDisplayName());
+        }
+
+        System.out.println(
+                allOption + ". Alla kategorier");
+
+        int choice = inputHandler.getValidInt(
+                "Ditt val: ",
+                1,
+                allOption);
+
         if (choice == allOption) {
             return null;
         }
+
         return categories[choice - 1];
     }
 
-        public int askQuestion(Question question, int number, int total) {
+    /*
+     * Frågor
+     */
+
+    public int askQuestion(Question question) {
+
         System.out.println();
-        informationMessage("Fråga " + number + " av " + total);
         System.out.println(question.text());
 
-        List<String> options = question.options();
-        for (int i = 0; i < options.size(); i++) {
-            System.out.println("  " + (i + 1) + ". " + options.get(i));
+        for (int i = 0; i < question.options().size(); i++) {
+            System.out.println(
+                    (i + 1) + ". "
+                            + question.options().get(i));
         }
 
-        int answer = inputHandler.getValidInt("Ditt svar: ", 1, options.size());
-        return answer - 1;
+        return inputHandler.getValidInt(
+                "Ditt svar: ",
+                1,
+                4) - 1;
     }
 
-        public void correctQuestion(AnswerResult result) {
-        if (result.correct()) {
-            System.out.println(ConsoleColors.correct("Rätt! +" + result.points() + " poäng"));
+    public void showAnswerResult(boolean correct) {
+
+        if (correct) {
+            System.out.println(
+                    ConsoleColors.correct("Rätt svar!"));
         } else {
-            System.out.println(ConsoleColors.incorrect("Fel. Rätt svar var: " + result.question().getCorrectAnswer()));
+            System.out.println(
+                    ConsoleColors.incorrect("Fel svar!"));
         }
     }
 
-        public void showResults(GameResult result) {
-        int total = result.getAnswers().size();
-        double seconds = result.getTotalTimeMs() / 1000.0;
+    public void showCorrectAnswer(Question question) {
+        System.out.println(
+                ConsoleColors.incorrect(
+                        "Rätt svar var: "
+                                + question.getCorrectAnswer()));
+    }
+
+    /*
+     * Slutresultat
+     */
+
+    public void showFinalResult(GameResult result) {
 
         System.out.println();
-        informationMessage("=== Resultat ===");
-        System.out.println("Spelare:    " + result.getPlayer().name());
-        System.out.println("Poäng:      " + result.getTotalPoints());
-        System.out.println("Rätt svar:  " + result.getCorrectCount() + " av " + total);
-        System.out.printf("Total tid:  %.1f sekunder%n", seconds);
+        System.out.println("===== RESULTAT =====");
+
+        System.out.println(
+                "Spelare: "
+                        + result.getPlayer().name());
+
+        System.out.println(
+                "Poäng: "
+                        + result.getTotalPoints());
+        System.out.println(
+        "Antal rätt: "
+        + result.getCorrectCount()
+        + "/10");
+
+        System.out.println(
+        "Rätt svar: "
+        + result.getCorrectCount()
+        + " av 10");
+
+        System.out.println(
+                "Tid: "
+                        + result.getTotalTimeMs()
+                        + " ms");
     }
 
+    /*
+     * Meddelanden
+     */
+
     public void informationMessage(String message) {
-        System.out.println(ConsoleColors.info(message));
+        System.out.println(
+                ConsoleColors.info(message));
     }
 
     public void invalidInputMessage(String message) {
-        System.out.println(ConsoleColors.error(message));
+        System.out.println(
+                ConsoleColors.error(message));
     }
 }
