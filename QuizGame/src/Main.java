@@ -76,6 +76,13 @@ public class Main {
             }
 
             ui.showFinalResult(result);
+            ui.showFinalResult(result);
+
+            if (!ui.askPlayAgain()) {
+                ui.informationMessage(
+               "Tack för att du spelade! Hej då!");
+             break;
+          }
         }
     }
 }

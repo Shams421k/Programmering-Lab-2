@@ -136,6 +136,23 @@ public class ConsoleUI {
         System.out.println(ConsoleColors.orange(
                 "Tid: " + minutes + " min " + seconds + " sek"));
     }
+    public boolean askPlayAgain() {
+
+         System.out.println();
+         System.out.println(ConsoleColors.blue(
+            "Vill du spela igen?"));
+         System.out.println(ConsoleColors.yellow(
+            "1. Ja, spela igen"));
+         System.out.println(ConsoleColors.yellow(
+            "2. Nej, avsluta spelet"));
+
+          int choice = inputHandler.getValidInt(
+            "Ditt val: ",
+            1,
+            2);
+
+        return choice == 1;
+   }
 
     /*
      * Meddelanden
